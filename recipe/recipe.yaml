@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.1.1"
+  version: "0.1.2"
 
 package:
   name: jupyverse-login
@@ -9,7 +9,7 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/j/jupyverse-login/jupyverse_login-${{ version }}.tar.gz
-    sha256: f44ab613f56eb4fddcd59176736e4b81016b099ba3877eb14b87be4052e9ec4c
+    sha256: 2421b7dabf324ab9c3be390b56d1704654e5841c4da4bf11890a372c585ce310
 
 build:
   noarch: python
@@ -21,7 +21,7 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - uv-build
+    - uv-build >=0.11.32,<0.12
   run:
     - python >=${{ python_min }}
     - fastapi-core
@@ -31,7 +31,9 @@ tests:
   - python:
       imports: jupyverse_login
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   license: BSD-3-Clause
